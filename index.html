@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معالج تشخيص الأعطال التقنية</title>
+<meta name="claude:search" content="معالج تفاعلي بالعربية لتشخيص أعطال تقنية المعلومات الشائعة خطوة بخطوة: الإنترنت، الطابعة، الحساب وكلمة المرور، بطء الجهاز، والرسائل المشبوهة. يجيب المستخدم عن أسئلة قصيرة فيصل إلى الحل أو إلى ملخص تذكرة جاهز للتصعيد. مشابه لبوابة الخدمة الذاتية في الدعم الفني.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F8;--card:#fff;--ink:#12263A;--mute:#5B6B7A;--line:#D5DEE5;--sig:#0E7C86;--sig-ink:#fff;--warn:#B4551B;--warn-bg:#FBEEE4;--ok:#1E7A4C;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1A26;--card:#15283A;--ink:#E7EEF4;--mute:#9DB0C0;--line:#274157;--sig:#3DB7C2;--sig-ink:#06222A;--warn:#F0A674;--warn-bg:#3A2619;--ok:#5CCB93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1A26;--card:#15283A;--ink:#E7EEF4;--mute:#9DB0C0;--line:#274157;--sig:#3DB7C2;--sig-ink:#06222A;--warn:#F0A674;--warn-bg:#3A2619;--ok:#5CCB93;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:1.6rem;line-height:1.35;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 24px}
+.layout{display:grid;grid-template-columns:1fr;gap:18px}
+.trail{margin:0 0 18px;padding:0;list-style:none;border-inline-start:2px solid var(--line);padding-inline-start:16px}
+.trail li{position:relative;font-size:.92rem;color:var(--mute);padding:2px 0}
+.trail li::before{content:"";position:absolute;inset-inline-start:-23px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--sig)}
+.trail b{color:var(--ink);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.q{font-size:1.2rem;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;text-align:start;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 8%,transparent)}
+button:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.sol h2{margin:0 0 10px;font-size:1.25rem}
+.sol ol{margin:0 0 14px;padding-inline-start:22px}
+.sol li{margin:6px 0}
+.tip{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:500}
+.p{background:var(--sig);color:var(--sig-ink)}
+.s{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.back{background:none;border:0;color:var(--mute);padding:0;margin-top:14px;text-decoration:underline}
+.ok{color:var(--ok);font-weight:700}
+textarea{width:100%;min-height:150px;margin:10px 0;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;resize:vertical;direction:rtl}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>معالج تشخيص الأعطال التقنية</h1>
+  <p class="sub">أجب عن أسئلة قصيرة، وسنوصلك إلى الحل خلال دقائق، أو نجهّز لك تذكرة مكتملة التفاصيل.</p>
+  <ul class="trail" id="trail" aria-label="مسار التشخيص"></ul>
+  <div class="card" id="stage" aria-live="polite"></div>
+  <footer>نموذج مبادرة مقترحة، من إعداد <strong>تركي المنصور</strong>، أمن المعلومات وعمليات تقنية المعلومات.</footer>
+</div>
+<script>
+var T={
+start:{q:"ما نوع المشكلة؟",o:[["الإنترنت أو الواي فاي","net1"],["الطابعة","prn1"],["الحساب أو كلمة المرور","acc1"],["بطء الجهاز","slow1"],["رسالة أو رابط مشبوه","sec1"]]},
+net1:{q:"هل المشكلة في جهازك فقط أم في كل الأجهزة؟",o:[["في جهازي فقط","net2"],["في كل الأجهزة","netS2"]]},
+net2:{q:"هل تظهر لك الشبكة لكن بدون إنترنت؟",o:[["نعم، الشبكة ظاهرة بدون إنترنت","netS1"],["لا، الشبكة غير ظاهرة","netS3"]]},
+netS1:{s:"إعادة ضبط اتصال الجهاز بالشبكة",st:["اختر الشبكة ثم «نسيان الشبكة»، وأعد الاتصال بها.","افتح موجه الأوامر كمسؤول ونفّذ: ipconfig /release ثم ipconfig /renew.","نفّذ: ipconfig /flushdns لتنظيف ذاكرة DNS.","أعد تشغيل الجهاز وجرّب مرة أخرى."]},
+netS2:{s:"المشكلة غالبًا في الراوتر أو الخط",st:["افصل الراوتر عن الكهرباء 30 ثانية ثم أعد تشغيله.","تأكد من ثبات الكابلات ومن إضاءة مؤشر الإنترنت.","إن بقيت المشكلة، فالعطل على الأغلب عند مزود الخدمة، فصعّد التذكرة."],t:"لا تعيد ضبط المصنع للراوتر دون الرجوع للدعم، فقد تفقد إعدادات الشبكة."},
+netS3:{s:"تفعيل كرت الشبكة اللاسلكي",st:["تأكد أن وضع الطيران مغلق وأن الواي فاي مفعّل.","من إدارة الأجهزة، افحص محوّل الشبكة وحدّث تعريفه.","أعد تشغيل الجهاز وابحث عن الشبكة مرة أخرى."]},
+prn1:{q:"هل تظهر الطابعة في قائمة الطابعات على جهازك؟",o:[["نعم، تظهر","prn2"],["لا، لا تظهر","prnS1"]]},
+prn2:{q:"هل هناك مهمة طباعة عالقة في الطابور؟",o:[["نعم، المهمة عالقة","prnS2"],["لا، لا يوجد شيء عالق","prnS3"]]},
+prnS1:{s:"إضافة الطابعة من جديد",st:["تأكد أن الطابعة تعمل وأنها على نفس الشبكة.","من إعدادات الطابعات اختر «إضافة طابعة».","إن لم تظهر، أضفها بعنوان IP الخاص بها (اسأل الدعم عنه)."]},
+prnS2:{s:"تنظيف طابور الطباعة",st:["ألغِ كل المهام العالقة من نافذة الطابعة.","افتح services.msc وأعد تشغيل خدمة Print Spooler.","أعد إرسال المهمة."]},
+prnS3:{s:"فحص الأساسيات",st:["تأكد من وجود الورق والحبر وعدم وجود رسالة خطأ على شاشة الطابعة.","تأكد أن الطابعة المختارة هي الطابعة الافتراضية.","جرّب الطباعة من تطبيق آخر لعزل المشكلة."]},
+acc1:{q:"ما المشكلة بالضبط؟",o:[["نسيت كلمة المرور","accS1"],["الحساب مقفل","accS2"],["رمز التحقق (MFA) لا يصلني","accS3"]]},
+accS1:{s:"إعادة تعيين كلمة المرور",st:["استخدم خدمة إعادة التعيين الذاتي إن كانت مفعّلة لدى جهتك.","وإلا فتواصل مع الدعم من قناة رسمية، وسيتم التحقق من هويتك قبل أي تغيير.","اختر كلمة مرور طويلة (12 حرفًا فأكثر) وغير مستخدمة في أي مكان آخر."],t:"لا تشارك كلمة المرور مع أحد، حتى مع فريق الدعم."},
+accS2:{s:"الحساب مقفل",st:["انتظر عدة دقائق، فقد يُفتح القفل تلقائيًا حسب السياسة.","تأكد أنك لا تحتفظ بكلمة مرور قديمة على هاتفك أو على جهاز آخر، فهي سبب شائع للقفل المتكرر.","إن استمر القفل، فصعّد التذكرة ليتم فتحه من الدليل."]},
+accS3:{s:"رمز التحقق لا يصل",st:["تأكد من تغطية الشبكة وتوقيت الهاتف التلقائي.","جرّب خيار التحقق البديل (تطبيق المصادقة أو الاتصال).","إن غيّرت هاتفك مؤخرًا، فاطلب إعادة تسجيل طريقة التحقق عبر الدعم."]},
+slow1:{q:"متى يظهر البطء؟",o:[["عند تشغيل الجهاز","slowS1"],["أثناء العمل","slowS2"]]},
+slowS1:{s:"تخفيف حمل بدء التشغيل",st:["افتح إدارة المهام ثم تبويب «بدء التشغيل»، وعطّل البرامج غير الضرورية.","ثبّت تحديثات النظام المعلّقة وأعد التشغيل.","إن كان الجهاز قديمًا، فقد يحتاج إلى قرص SSD أو ذاكرة إضافية، فصعّد الطلب."]},
+slowS2:{s:"البحث عن المستهلك الأكبر للموارد",st:["افتح إدارة المهام وراقب المعالج والذاكرة والقرص.","أغلق علامات المتصفح الكثيرة والبرامج غير المستخدمة.","تأكد من وجود مساحة فارغة على القرص لا تقل عن 15%."]},
+sec1:{q:"ماذا حدث؟",o:[["ضغطت على الرابط أو فتحت المرفق","secS1"],["استلمت الرسالة ولم أفتح شيئًا","secS2"]]},
+secS1:{s:"تصرّف فورًا",st:["افصل جهازك عن الشبكة (الواي فاي أو الكابل).","لا تُدخل أي بيانات أخرى، وغيّر كلمة مرورك من جهاز آخر.","بلّغ فريق الأمن أو الدعم الآن، ولا تنتظر."],t:"هذه حالة عاجلة: صعّد التذكرة فورًا واذكر وقت الضغط على الرابط.",urgent:1},
+secS2:{s:"تعامل صحيح مع الرسالة",st:["لا تضغط على أي رابط ولا تفتح المرفقات.","أبلغ عن الرسالة كتصيّد إلكتروني عبر القناة المعتمدة لدى جهتك.","احذف الرسالة بعد الإبلاغ."]}
+};
+var path=[],cur="start",stage=document.getElementById("stage"),trail=document.getElementById("trail");
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function drawTrail(){trail.innerHTML=path.map(function(p){return "<li>"+esc(p.q)+": <b>"+esc(p.a)+"</b></li>"}).join("");trail.style.display=path.length?"block":"none"}
+function go(a,next){path.push({q:T[cur].q,a:a});cur=next;render()}
+function back(){if(!path.length)return;path.pop();cur=path.length?path[path.length-1].next:"start";render()}
+function render(){
+  drawTrail();var n=T[cur],h="";
+  if(n.q){
+    h='<p class="q">'+esc(n.q)+'</p><div class="opts">';
+    n.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+esc(o[0])+'</button>'});
+    h+='</div>';
+    if(path.length)h+='<button class="back" id="bk">رجوع للسؤال السابق</button>';
+    stage.innerHTML=h;
+    stage.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var o=n.o[+b.dataset.i];path.push({q:n.q,a:o[0],next:o[1]});cur=o[1];render()}});
+    var bk=document.getElementById("bk");if(bk)bk.onclick=back;
+  }else{
+    h='<div class="sol"><h2>'+esc(n.s)+'</h2><ol>'+n.st.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ol>';
+    if(n.t)h+='<p class="tip">'+esc(n.t)+'</p>';
+    h+='<div class="row"><button class="btn p" id="fix">تم حل المشكلة</button><button class="btn s" id="esc">لم تُحل، جهّز التذكرة</button></div><button class="back" id="bk">رجوع</button></div>';
+    stage.innerHTML=h;
+    document.getElementById("fix").onclick=function(){stage.innerHTML='<p class="ok">ممتاز، تم الحل.</p><p>الدعم الفني متاح عند الحاجة.</p><button class="btn s" id="rs">تشخيص مشكلة أخرى</button>';document.getElementById("rs").onclick=reset};
+    document.getElementById("esc").onclick=ticket;
+    document.getElementById("bk").onclick=back;
+  }
+}
+function ticket(){
+  var n=T[cur],txt="الأولوية: "+(n.urgent?"عاجلة (أمنية)":"عادية")+"\nالتشخيص المبدئي: "+n.s+"\nمسار الأسئلة:\n"+path.map(function(p){return "- "+p.q+" "+p.a}).join("\n")+"\nالخطوات التي جُرّبت:\n"+n.st.map(function(x,i){return (i+1)+". "+x}).join("\n")+"\nالنتيجة: لم تُحل المشكلة بعد هذه الخطوات.";
+  stage.innerHTML='<h2 style="margin:0 0 6px;font-size:1.2rem">ملخص التذكرة جاهز</h2><p class="sub" style="margin:0">انسخه وأرسله للدعم، فيبدأ الفريق من حيث انتهيت.</p><textarea id="tx" readonly></textarea><div class="row"><button class="btn p" id="cp">نسخ الملخص</button><button class="btn s" id="rs">تشخيص مشكلة أخرى</button></div><p id="msg" class="ok"></p>';
+  var tx=document.getElementById("tx");tx.value=txt;
+  document.getElementById("cp").onclick=function(){tx.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.getElementById("msg").textContent=ok?"تم النسخ.":"حدّد النص وانسخه يدويًا."};
+  document.getElementById("rs").onclick=reset;
+}
+function reset(){path=[];cur="start";render()}
+render();
+</script>
+</body>
+</html>
